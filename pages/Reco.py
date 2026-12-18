@@ -91,6 +91,7 @@ def call_mistral(prompt, system_prompt, max_retries=5):
             {"role": "user", "content": prompt},
         ],
         "temperature": 0.1,
+        "max_tokens": 2000,
         "response_format": {"type": "json_object"},
     }
     delay = 1.0
@@ -98,17 +99,29 @@ def call_mistral(prompt, system_prompt, max_retries=5):
         response = requests.post(MISTRAL_API_URL, headers=headers, json=payload, timeout=30)
         if response.status_code != 429 or attempt == max_retries - 1:
             response.raise_for_status()
-            return response.json()["choices"][0]["message"]["content"]
+            choice = response.json()["choices"][0]
+            return choice["message"].get("content") or "", choice.get("finish_reason")
         wait = float(response.headers.get("Retry-After", delay))
         time.sleep(wait)
         delay *= 2
 
 
 def parse_response(raw):
+    """Extrait le premier objet JSON de la réponse, même entouré de ```json ... ``` ou de texte."""
+    if not isinstance(raw, str):
+        return None
+    text = raw.strip()
+    if text.startswith("```"):
+        text = text.split("\n", 1)[1] if "\n" in text else ""
+        text = text.rsplit("```", 1)[0]
+    start = text.find("{")
+    if start == -1:
+        return None
     try:
-        return json.loads(raw)
+        obj, _ = json.JSONDecoder().raw_decode(text[start:])
     except json.JSONDecodeError:
         return None
+    return obj if isinstance(obj, dict) else None
 
 
 def compute_global_score(criteres):
@@ -184,7 +197,7 @@ if st.button("Évaluer"):
 
     with st.spinner("Analyse en cours…"):
         try:
-            raw = call_mistral(prompt, system_prompt)
+            raw, finish_reason = call_mistral(prompt, system_prompt)
         except requests.exceptions.Timeout:
             st.error("L'API Mistral n'a pas répondu dans les 30 secondes.")
             st.stop()
@@ -195,8 +208,11 @@ if st.button("Évaluer"):
     result = parse_response(raw)
 
     if result is None:
-        st.error("La réponse de l'API n'est pas au format JSON attendu.")
-        st.code(raw)
+        if finish_reason == "length":
+            st.error("La réponse du modèle a été tronquée (limite de longueur atteinte) : le JSON est incomplet.")
+        else:
+            st.error("La réponse de l'API n'est pas au format JSON attendu.")
+        st.code(raw or "(réponse vide)")
         st.stop()
 
     st.subheader("Résultats")
