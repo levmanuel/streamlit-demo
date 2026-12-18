@@ -24,7 +24,7 @@ Portfolio interactif de démos Machine Learning, Data Science et outils métier,
 |------|-------------|
 | **Chat RAG** | Assistant conversationnel sur le portfolio : Mistral Embeddings + similarité cosinus + réponse en streaming (limité à 15 questions par session) |
 
-> Une page technique **API Test Mistral** (diagnostic 401/403/429, non listée sur l'accueil) complète la série. Elle est protégée par un mot de passe (`DIAGNOSTIC_PASSWORD`, voir Configuration) et désactivée tant qu'il n'est pas défini.
+> Une page technique **API Test Mistral** (diagnostic 401/403/429, non listée sur l'accueil) complète la série. Elle est accessible sans mot de passe : chaque test fait un vrai appel avec la clé Mistral configurée.
 
 ### NLP & Recherche
 
@@ -97,7 +97,6 @@ Certaines pages nécessitent des credentials dans `.streamlit/secrets.toml` :
 # Mistral AI — pages Reco, Chat RAG et API Test Mistral
 [api]
 MISTRAL_API_KEY = "votre_clé_mistral"
-DIAGNOSTIC_PASSWORD = "mot_de_passe_page_diagnostic"
 
 # Google Sheets — page GSheet
 [connections.gsheets]
