@@ -105,7 +105,7 @@ with tab2:
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
                 margin=dict(t=30, b=0),
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
             col1, col2 = st.columns(2)
             with col1:
@@ -116,7 +116,7 @@ with tab2:
                 st.caption("Vent max (km/h)")
 
             with st.expander("Données brutes"):
-                st.dataframe(df, use_container_width=True, hide_index=True)
+                st.dataframe(df, width="stretch", hide_index=True)
         except requests.exceptions.Timeout:
             st.error("L'API n'a pas répondu dans les 10 secondes.")
         except Exception as e:
@@ -174,10 +174,10 @@ with tab3:
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
                 margin=dict(t=30, b=0),
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
             with st.expander("Données brutes"):
-                st.dataframe(df, use_container_width=True, hide_index=True)
+                st.dataframe(df, width="stretch", hide_index=True)
         except requests.exceptions.Timeout:
             st.error("L'API n'a pas répondu dans les 10 secondes.")
         except Exception as e:

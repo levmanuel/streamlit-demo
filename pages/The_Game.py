@@ -92,7 +92,7 @@ col_auto, col_vitesse, col_new = st.columns([2, 3, 2])
 auto = col_auto.toggle("🤖 Auto-play (IA)", key="tg_auto")
 if auto:
     col_vitesse.slider("Délai entre deux coups (s)", 0.1, 2.0, 0.5, 0.1, key="tg_vitesse")
-col_new.button("🔄 Nouvelle partie", on_click=nouvelle_partie, use_container_width=True)
+col_new.button("🔄 Nouvelle partie", on_click=nouvelle_partie, width="stretch")
 
 # --- Tour de l'IA -----------------------------------------------------------
 if auto and g.statut(partie) == g.EN_COURS:
@@ -146,7 +146,7 @@ for i, (col, pile) in enumerate(zip(cols, partie["piles"])):
                 on_click=poser,
                 args=(i,),
                 help="Écart consommé sur la pile" if jouable else None,
-                use_container_width=True,
+                width="stretch",
             )
 
 # --- Fin de partie ----------------------------------------------------------
@@ -184,7 +184,7 @@ else:
                 disabled=carte not in jouables,
                 on_click=selectionner,
                 args=(carte,),
-                use_container_width=True,
+                width="stretch",
             )
     else:
         st.caption("Main vide — terminez le tour pour repiocher.")
@@ -206,14 +206,14 @@ else:
         "↩️ Annuler la dernière carte",
         disabled=auto or nb_coups == 0,
         on_click=annuler,
-        use_container_width=True,
+        width="stretch",
     )
     c2.button(
         "✅ Fin de tour" + (" (repiocher)" if partie["pioche"] else ""),
         type="primary",
         disabled=auto or not g.peut_finir_tour(partie),
         on_click=finir_tour,
-        use_container_width=True,
+        width="stretch",
     )
 
 # --- Statistiques de session ------------------------------------------------

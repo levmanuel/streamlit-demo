@@ -90,7 +90,7 @@ for doc in DOCS:
 
 # --- Requête ---
 st.header("Requête")
-query = st.text_input("", DEFAULT_QUERY)
+query = st.text_input("Requête", DEFAULT_QUERY, label_visibility="collapsed")
 
 # --- Prétraitement ---
 french_stopwords = set(stopwords.words("french"))
@@ -143,7 +143,7 @@ fig.update_layout(
     yaxis=dict(gridcolor="#f0f0f0", range=[0, 1.1]),
     margin=dict(t=40, b=0),
 )
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 # --- Tableau de scores ---
 st.header("📋 Scores détaillés")
@@ -154,7 +154,7 @@ df_scores = pd.DataFrame({
     "TF-IDF": [f"{s:.3f}" for s in tfidf_sims],
     "BM25 (norm.)": [f"{s:.3f}" for s in bm25_scores],
 })
-st.dataframe(df_scores, use_container_width=True, hide_index=True)
+st.dataframe(df_scores, width="stretch", hide_index=True)
 
 # --- Observations pédagogiques ---
 st.header("💡 Ce que révèle ce corpus")

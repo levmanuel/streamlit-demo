@@ -1,5 +1,6 @@
 import streamlit as st
 import matplotlib.pyplot as plt
+import numpy as np
 import shap
 from sklearn.datasets import fetch_california_housing
 from sklearn.ensemble import RandomForestRegressor
@@ -133,13 +134,13 @@ index = st.slider("Sélectionnez une observation à expliquer :", 0, len(X_sampl
 individual = X_sample.iloc[[index]]
 
 pred_value = model.predict(individual)[0]
-base_value = explainer.expected_value
+base_value = float(np.ravel(explainer.expected_value)[0])
 
 st.write("Observation sélectionnée :")
 st.write(individual)
 st.write(f"**Prix prédit:** {pred_value:.3f}")
-st.write(f"**Valeur de base (moyenne du modèle):** {float(base_value):.3f}")
-st.write(f"**Différence:** {pred_value - float(base_value):.3f}")
+st.write(f"**Valeur de base (moyenne du modèle):** {base_value:.3f}")
+st.write(f"**Différence:** {pred_value - base_value:.3f}")
 
 with st.expander("ℹ️ Comment lire ce graphique ?", expanded=False):
     st.markdown("""
@@ -158,7 +159,7 @@ with st.expander("ℹ️ Comment lire ce graphique ?", expanded=False):
 st.subheader("📈 Waterfall plot de la prédiction")
 shap.plots.waterfall(shap.Explanation(
     values=shap_values[index],
-    base_values=explainer.expected_value,
+    base_values=base_value,
     data=individual.values[0],
     feature_names=individual.columns.tolist(),
 ), show=False)

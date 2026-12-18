@@ -27,7 +27,7 @@ def render_repartition(bmr_v, tdee_v, tef_pct, eat_pct):
                     hovertemplate=f"{T.R_PARTS[cle]} : {_F(pct, 1)} %<extra></extra>")
     fig.update_layout(barmode="stack", height=130, margin=dict(l=0, r=0, t=0, b=0),
                       xaxis=dict(visible=False, range=[0, 100]), legend=dict(orientation="h", traceorder="normal"))
-    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 
     lignes = [f"| {T.R_COL_PART} | {T.R_COL_PCT} | {T.R_COL_KCAL} |", "|---|--:|--:|"]
     for cle, pct in parts.items():

@@ -140,12 +140,12 @@ col1, col2 = st.columns(2)
 with col1:
     st.subheader("Vue debug")
     st.caption("🟢 Contours   🔵 Template matching")
-    st.image(debug_img, channels="BGR", use_container_width=True)
+    st.image(debug_img, channels="BGR", width="stretch")
     st.metric("Contours détectés", len(contour_boxes))
     st.metric("Templates détectés", len(template_boxes))
 
 with col2:
     st.subheader("Détection robuste (IoU)")
     st.caption("🔴 Cases confirmées par les deux méthodes")
-    st.image(result_img, channels="BGR", use_container_width=True)
+    st.image(result_img, channels="BGR", width="stretch")
     st.metric("Cases robustes", len(robust_boxes))

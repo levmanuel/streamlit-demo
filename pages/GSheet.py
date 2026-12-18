@@ -20,7 +20,7 @@ if st.button("🔄 Mettre à jour les données"):
         st.error(f"Erreur lors de la mise à jour : {e}")
 
 df = st.session_state.df.copy()
-df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
+df["Date"] = pd.to_datetime(df["Date"], errors="coerce", dayfirst=True)
 df = df.dropna(subset=["Date", "Close"]).sort_values("Date")
 
 # --- En-tête ---
@@ -67,13 +67,13 @@ fig.update_layout(
     plot_bgcolor="white",
     paper_bgcolor="white",
 )
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 # --- Tableau ---
 with st.expander("Voir les données brutes"):
     st.dataframe(
         df.sort_values("Date", ascending=False).reset_index(drop=True),
-        use_container_width=True,
+        width="stretch",
         column_config={
             "Date": st.column_config.DateColumn("Date", format="DD/MM/YYYY"),
             "Close": st.column_config.NumberColumn("Prix ($)", format="$%.2f"),

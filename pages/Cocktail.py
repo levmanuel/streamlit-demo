@@ -211,7 +211,7 @@ else:
         resultats[["Cocktail", "Matching (%)", "matched", "total", "Ingrédients manquants"]].rename(
             columns={"matched": "Présents", "total": "Total"}
         ),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 

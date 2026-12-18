@@ -116,7 +116,7 @@ def validate_date(date_str):
 st.title("Évaluation de Recommandation d'Audit")
 
 with st.expander("Prompt système (modifiable)"):
-    system_prompt = st.text_area("", DEFAULT_SYSTEM_PROMPT, height=300)
+    system_prompt = st.text_area("Prompt système", DEFAULT_SYSTEM_PROMPT, height=300, label_visibility="collapsed")
 
 constat = st.text_area(
     "Constat",
