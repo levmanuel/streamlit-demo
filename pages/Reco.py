@@ -10,6 +10,7 @@ from datetime import date, timedelta
 MISTRAL_API_URL = "https://api.mistral.ai/v1/chat/completions"
 MISTRAL_API_KEY = mistral_api_key()
 MODEL = "ministral-3b-latest"
+MAX_PARSE_ATTEMPTS = 3  # nouvel appel si la réponse n'est pas un JSON exploitable
 
 CRITERES_LABELS = {
     "clarte_constat": "Clarté et pertinence du constat",
@@ -66,6 +67,10 @@ DEFAULT_SYSTEM_PROMPT = (
     "\n"
     "Pour chaque critère, rédigez d'abord la justification (1 à 2 phrases, en français), "
     "puis attribuez un score entier de 0 à 10 cohérent avec la grille ci-dessus.\n"
+    "\n"
+    "N'utilisez jamais de guillemets doubles (\") à l'intérieur des textes : "
+    "pour citer, utilisez des guillemets français « » ou des apostrophes.\n"
+    "Chaque justification fait au plus 40 mots ; la synthèse au plus 80 mots.\n"
     "\n"
     "Répondez UNIQUEMENT en JSON valide, sans texte avant ou après, selon ce schéma exact :\n"
     "{\n"
@@ -195,23 +200,29 @@ if st.button("Évaluer"):
     }
     prompt = json.dumps(recommendation, indent=2, ensure_ascii=False)
 
+    result = None
     with st.spinner("Analyse en cours…"):
-        try:
-            raw, finish_reason = call_mistral(prompt, system_prompt)
-        except requests.exceptions.Timeout:
-            st.error("L'API Mistral n'a pas répondu dans les 30 secondes.")
-            st.stop()
-        except requests.exceptions.RequestException as e:
-            st.error(f"Erreur API : {e}")
-            st.stop()
-
-    result = parse_response(raw)
+        for _ in range(MAX_PARSE_ATTEMPTS):
+            try:
+                raw, finish_reason = call_mistral(prompt, system_prompt)
+            except requests.exceptions.Timeout:
+                st.error("L'API Mistral n'a pas répondu dans les 30 secondes.")
+                st.stop()
+            except requests.exceptions.RequestException as e:
+                st.error(f"Erreur API : {e}")
+                st.stop()
+            result = parse_response(raw)
+            if result is not None:
+                break
 
     if result is None:
         if finish_reason == "length":
             st.error("La réponse du modèle a été tronquée (limite de longueur atteinte) : le JSON est incomplet.")
         else:
-            st.error("La réponse de l'API n'est pas au format JSON attendu.")
+            st.error(
+                f"La réponse de l'API n'est pas au format JSON attendu après {MAX_PARSE_ATTEMPTS} essais "
+                f"(finish_reason : {finish_reason})."
+            )
         st.code(raw or "(réponse vide)")
         st.stop()
 
