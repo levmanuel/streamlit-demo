@@ -13,6 +13,8 @@ DEMOS = [
             ("MLflow Classifier", "MLflow_Classifier.py", "Classification + tuning d'hyperparamètres + MLflow tracking"),
             ("Leaf Detect", "Leaf_Detect.py", "Classification d'espèces de plantes via TensorFlow"),
             ("Reco", "Reco.py", "Évaluation de recommandations d'audit par LLM (Mistral)"),
+            ("Eval Prompt Reco", "Eval_Prompt_Reco.py",
+             "Évaluation des prompts de Reco sur données labellisées : accuracy, précision, rappel"),
         ],
     },
     {
