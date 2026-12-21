@@ -16,7 +16,8 @@ Portfolio interactif de démos Machine Learning, Data Science et outils métier,
 | **Prophet** | Prévision de séries temporelles sur les températures de Yosemite |
 | **MLflow Classifier** | Classification cancer du sein avec tuning d'hyperparamètres et tracking MLflow |
 | **Leaf Detection** | Classification d'espèces de plantes via un modèle TensorFlow (MobileNet) |
-| **Reco** | Évaluation de recommandations d'audit par LLM (Mistral) avec scoring structuré |
+| **Reco** | Évaluation de recommandations d'audit par LLM (Mistral) avec scoring structuré et 3 niveaux de prompt |
+| **Eval Prompt Reco** | Évaluation des prompts de Reco sur un jeu de recommandations labellisées : accuracy, précision, rappel, F1, matrice de confusion |
 
 ### LLM & RAG
 
@@ -94,7 +95,7 @@ pytest
 Certaines pages nécessitent des credentials dans `.streamlit/secrets.toml` :
 
 ```toml
-# Mistral AI — pages Reco, Chat RAG et API Test Mistral
+# Mistral AI — pages Reco, Eval Prompt Reco, Chat RAG et API Test Mistral
 [api]
 MISTRAL_API_KEY = "votre_clé_mistral"
 
@@ -107,7 +108,7 @@ type = "st.connections.ExperimentalBaseConnection"
 ## Structure
 
 - `pages/` : une page Streamlit par démo (nom de fichier = entrée du menu latéral).
-- `lib/` : logique pure testable (`tdee`, `lcr`, `isin`, `matching`), catalogue des démos (`catalogue.py`) et accès aux secrets.
+- `lib/` : logique pure testable (`tdee`, `lcr`, `isin`, `matching`, `reco`, `reco_eval`), catalogue des démos (`catalogue.py`) et accès aux secrets.
 - `tests/` : tests pytest (CI GitHub Actions).
 
 Pour ajouter une démo : créer le fichier dans `pages/` et l'ajouter à `lib/catalogue.py` (un test vérifie que les deux restent synchronisés).
